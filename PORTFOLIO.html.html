@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROKESH.S | AIML Engineer & Developer</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean minimalist typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        ash: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#090E17',
+                        },
+                        sky: {
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            300: '#7DD3FC',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                            700: '#0369A1',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 9s ease-in-out infinite',
+                        'float-delayed': 'float 12s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
+                        'spin-slow': 'spin 24s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
+                            '33%': { transform: 'translateY(-18px) translateX(10px)' },
+                            '66%': { transform: 'translateY(10px) translateX(-12px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+                            '50%': { opacity: '0.6', transform: 'scale(1.08)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle scrollbar & selection matching Ash & Sky Blue palette */
+        ::selection {
+            background-color: rgba(56, 189, 248, 0.28);
+            color: #F8FAFC;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+
+        /* Glassmorphism Ash Card Utility */
+        .ash-glass {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .ash-glass:hover {
+            border-color: rgba(56, 189, 248, 0.42);
+            box-shadow: 0 20px 40px -20px rgba(2, 132, 199, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-ash-900 text-ash-100 font-sans antialiased overflow-x-hidden relative selection:bg-sky-400/30">
+
+    <!-- Background Interactive Canvas & Floating Geometric Orbs -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <!-- Subtle Neural Network Canvas -->
+        <canvas id="neuralCanvas" class="w-full h-full opacity-70"></canvas>
+
+        <!-- Ambient Sky Blue & Ash Geometric Orbs (Tailwind Animations) -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sky-500/15 rounded-full blur-3xl animate-float-slow"></div>
+        <div class="absolute top-1/3 -right-28 w-[28rem] h-[28rem] bg-ash-600/25 rounded-full blur-3xl animate-float-delayed"></div>
+        <div class="absolute bottom-0 left-1/4 w-80 h-80 bg-sky-400/10 rounded-full blur-3xl animate-pulse-glow"></div>
+
+        <!-- Minimalist Floating Geometric Wireframes -->
+        <div class="hidden md:block absolute top-28 right-[14%] w-24 h-24 border border-sky-400/15 rounded-2xl rotate-12 animate-float-slow"></div>
+        <div class="hidden md:block absolute bottom-32 left-[10%] w-20 h-20 border border-ash-400/15 rounded-full animate-spin-slow"></div>
+    </div>
+
+    <!-- Sticky Minimalist Navigation -->
+    <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-ash-900/75 backdrop-blur-md border-b border-ash-700/40">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#top" class="font-display font-extrabold text-lg tracking-wider text-ash-50 flex items-center gap-2 group">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 group-hover:scale-125 transition-transform"></span>
+                <span>ROKESH<span class="text-sky-400">.S</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ash-300">
+                <a href="#about" class="hover:text-sky-400 transition-colors">About</a>
+                <a href="#hackathons" class="hover:text-sky-400 transition-colors">Hackathons & Projects</a>
+                <a href="#skills" class="hover:text-sky-400 transition-colors">Skills</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500 hover:text-ash-950 font-semibold transition-all">
+                    Contact
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-ash-800/80 text-ash-200 hover:text-sky-400 border border-ash-700/60">
+                <i class="fa-solid fa-bars text-base"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-ash-800/95 backdrop-blur-lg border-b border-ash-700/60 px-6 py-4 space-y-3">
+            <a href="#about" class="block py-2 text-sm font-medium text-ash-200 hover:text-sky-400">About & Education</a>
+            <a href="#hackathons" class="block py-2 text-sm font-medium text-ash-200 hover:text-sky-400">Hackathons & Projects</a>
+            <a href="#skills" class="block py-2 text-sm font-medium text-ash-200 hover:text-sky-400">Technical Skills & Interests</a>
+            <a href="#contact" class="block py-2.5 text-center rounded-xl bg-sky-500 text-ash-950 font-semibold text-sm">Get in Touch</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="top" class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 sm:pt-36 pb-20 space-y-28 sm:space-y-36">
+
+        <!-- HERO SECTION -->
+        <section class="min-h-[72vh] flex flex-col justify-center">
+            <div class="max-w-3xl space-y-6">
+                <!-- Status Pill -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-ash-800/80 border border-ash-700/80 text-xs sm:text-sm text-ash-300 shadow-sm">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                    </span>
+                    <span>3rd Year B.Tech AIML &bull; DSU Tiruchirappalli</span>
+                </div>
+
+                <!-- Hero Heading -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-ash-50 leading-[1.1]">
+                    Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-400 to-sky-600">ROKESH.S</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-ash-300 font-light leading-relaxed max-w-2xl">
+                    An <span class="text-ash-100 font-medium">Artificial Intelligence & Machine Learning</span> undergraduate building intelligent edge-AI diagnostics, risk intelligence systems, and clean web interfaces.
+                </p>
+
+                <!-- Quick Highlights Strip -->
+                <div class="flex flex-wrap gap-3 pt-1 text-xs sm:text-sm text-ash-300">
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-ash-800/60 border border-ash-700/60">
+                        <i class="fa-solid fa-trophy text-sky-400"></i> graVITas '26 Top 40 (VIT Vellore)
+                    </span>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-ash-800/60 border border-ash-700/60">
+                        <i class="fa-solid fa-microchip text-sky-400"></i> SIH 2026 Team Leader
+                    </span>
+                </div>
+
+                <!-- Primary Call to Actions -->
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <a href="#hackathons" class="px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-ash-950 font-semibold text-sm sm:text-base transition-all shadow-lg shadow-sky-500/20 flex items-center gap-2">
+                        <span>Explore Hackathons</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <button onclick="copyEmail()" class="px-6 py-3.5 rounded-xl bg-ash-800/80 hover:bg-ash-700/80 text-ash-100 border border-ash-600/60 hover:border-sky-400/50 font-medium text-sm sm:text-base transition-all flex items-center gap-2.5">
+                        <i class="fa-regular fa-envelope text-sky-400"></i>
+                        <span>rrokesh01@gmail.com</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT & EDUCATION SECTION -->
+        <section id="about" class="scroll-mt-24">
+            <div class="flex items-center gap-3 mb-8">
+                <span class="h-px w-8 bg-sky-400"></span>
+                <h2 class="font-display text-sm font-bold uppercase tracking-widest text-sky-400">About & Education</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Profile Narrative -->
+                <div class="lg:col-span-7 ash-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300">
+                    <div class="space-y-4">
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-ash-50">
+                            Bridging Deep Learning Models with Real-World Impact
+                        </h3>
+                        <p class="text-ash-300 leading-relaxed text-sm sm:text-base">
+                            I am a 3rd-year undergraduate student specializing in <strong class="text-ash-100 font-semibold">Artificial Intelligence & Machine Learning (AIML)</strong>. My work focuses on turning complex neural architectures and data pipelines into practical, deployable solutions—from edge medical imaging on Raspberry Pi to multi-chain smart contract analytics.
+                        </p>
+                        <p class="text-ash-300 leading-relaxed text-sm sm:text-base">
+                            Outside of building ML models and leading hackathon teams, you will find me on the <strong class="text-sky-300 font-medium">football</strong> pitch, applying the same teamwork, agility, and strategic discipline that drive my engineering projects.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-8 mt-8 border-t border-ash-700/60">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-sky-400">3rd</div>
+                            <div class="text-xs sm:text-sm text-ash-400 mt-0.5">Year B.Tech AIML</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-ash-50">Top 40</div>
+                            <div class="text-xs sm:text-sm text-ash-400 mt-0.5">VIT graVITas '26</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-sky-400">Lead</div>
+                            <div class="text-xs sm:text-sm text-ash-400 mt-0.5">SIH 2026 Team</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Card -->
+                <div class="lg:col-span-5 ash-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-sky-400/10 rounded-full blur-2xl"></div>
+                    <div class="space-y-5">
+                        <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-xl">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Academic Pursuits</span>
+                            <h4 class="font-display text-xl font-bold text-ash-50 mt-1">
+                                B.Tech in Artificial Intelligence & Machine Learning
+                            </h4>
+                            <p class="text-ash-300 font-medium text-sm mt-2">
+                                Dhanalakshmi Srinivasan University (DSU)
+                            </p>
+                            <p class="text-ash-400 text-sm flex items-center gap-1.5 mt-1">
+                                <i class="fa-solid fa-location-dot text-sky-400/80 text-xs"></i>
+                                Tiruchirappalli (Trichy), Tamil Nadu
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-ash-700/60 flex items-center justify-between text-xs sm:text-sm">
+                        <span class="text-ash-400">Current Standing</span>
+                        <span class="px-3 py-1 rounded-full bg-sky-400/15 text-sky-300 font-medium border border-sky-400/25">
+                            3rd Year Undergraduate
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HACKATHONS & FEATURED PROJECTS SECTION -->
+        <section id="hackathons" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="h-px w-8 bg-sky-400"></span>
+                        <h2 class="font-display text-sm font-bold uppercase tracking-widest text-sky-400">National Hackathons & Builds</h2>
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-4xl font-bold text-ash-50">
+                        Competitive Engineering Highlights
+                    </h3>
+                </div>
+                <p class="text-sm text-ash-400 max-w-md">
+                    Rapid prototyping under national-level pressure—combining deep learning, edge hardware, and decentralized intelligence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Hackathon 1: VIT Vellore graVITas '26 -->
+                <article class="ash-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                                <i class="fa-solid fa-award"></i> Top 40 National Finalist
+                            </span>
+                            <span class="text-xs font-medium text-ash-400">VIT Vellore &bull; graVITas '26</span>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display text-xl sm:text-2xl font-bold text-ash-50 group-hover:text-sky-300 transition-colors">
+                                ChainTrust Score Engine
+                            </h4>
+                            <p class="text-xs sm:text-sm font-medium text-sky-400/90 mt-1">
+                                Multipli Hackathon at graVITas '26
+                            </p>
+                        </div>
+
+                        <p class="text-ash-300 text-sm sm:text-base leading-relaxed">
+                            Engineered a multi-chain wallet and smart contract reputation & risk intelligence engine. Evaluated on-chain behavioral heuristics, transaction anomalies, and contract exposure to generate actionable trust scores across decentralized ecosystems.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-ash-700/60 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">Python</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">Machine Learning</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">Risk Scoring</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">REST APIs / Postman</span>
+                    </div>
+                </article>
+
+                <!-- Hackathon 2: Smart India Hackathon (SIH 2026) -->
+                <article class="ash-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 group">
+                    <div class="space-y-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                                <i class="fa-solid fa-users-gear"></i> Team Leader &bull; Team INTELLIEDGE
+                            </span>
+                            <span class="text-xs font-medium text-ash-400">Smart India Hackathon (SIH 2026)</span>
+                        </div>
+
+                        <div>
+                            <h4 class="font-display text-xl sm:text-2xl font-bold text-ash-50 group-hover:text-sky-300 transition-colors">
+                                Offline Diabetic Retinopathy Screening System
+                            </h4>
+                            <p class="text-xs sm:text-sm font-medium text-sky-400/90 mt-1">
+                                Edge-AI Clinical Decision Support Prototype
+                            </p>
+                        </div>
+
+                        <p class="text-ash-300 text-sm sm:text-base leading-relaxed">
+                            Led Team INTELLIEDGE to architect an offline fundus screening prototype deployed on <strong class="text-ash-100 font-medium">Raspberry Pi 5</strong>. Combined <strong class="text-ash-100 font-medium">ResNet50</strong> severity grading, <strong class="text-ash-100 font-medium">U-Net</strong> retinal lesion segmentation, and <strong class="text-ash-100 font-medium">Grad-CAM</strong> explainability heatmaps for low-connectivity clinics.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-ash-700/60 flex flex-wrap gap-2">
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">Deep Learning</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">ResNet50 & U-Net</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">Grad-CAM</span>
+                        <span class="px-2.5 py-1 rounded-md bg-ash-900/80 text-ash-300 text-xs border border-ash-700/70">Raspberry Pi 5</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- SKILLS & INTERESTS SECTION -->
+        <section id="skills" class="scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="h-px w-8 bg-sky-400"></span>
+                        <h2 class="font-display text-sm font-bold uppercase tracking-widest text-sky-400">Capabilities & Pursuits</h2>
+                    </div>
+                    <h3 class="font-display text-2xl sm:text-4xl font-bold text-ash-50">
+                        Technical Stack & Extracurriculars
+                    </h3>
+                </div>
+
+                <!-- Interactive Category Filter -->
+                <div class="flex flex-wrap gap-2" id="skillFilters">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-400 text-ash-950 transition-all">
+                        All
+                    </button>
+                    <button data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-ash-800/80 text-ash-300 hover:text-sky-300 border border-ash-700/70 transition-all">
+                        AI & Data
+                    </button>
+                    <button data-filter="core" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-ash-800/80 text-ash-300 hover:text-sky-300 border border-ash-700/70 transition-all">
+                        Core & Web
+                    </button>
+                    <button data-filter="tools" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-ash-800/80 text-ash-300 hover:text-sky-300 border border-ash-700/70 transition-all">
+                        Dev Tools
+                    </button>
+                    <button data-filter="sports" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-ash-800/80 text-ash-300 hover:text-sky-300 border border-ash-700/70 transition-all">
+                        Sports
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categorized Skills Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="skillsGrid">
+                <!-- AI & Data -->
+                <div data-category="ai" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-sky-400 font-medium">AI & Data</div>
+                        <div class="font-display font-bold text-ash-50 text-base">Machine Learning</div>
+                    </div>
+                </div>
+
+                <div data-category="ai" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-sky-400 font-medium">AI & Data</div>
+                        <div class="font-display font-bold text-ash-50 text-base">Deep Learning</div>
+                    </div>
+                </div>
+
+                <!-- Core & Web -->
+                <div data-category="core" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-ash-400 font-medium">Core & Web</div>
+                        <div class="font-display font-bold text-ash-50 text-base">Python</div>
+                    </div>
+                </div>
+
+                <div data-category="core" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-ash-400 font-medium">Core & Web</div>
+                        <div class="font-display font-bold text-ash-50 text-base">HTML</div>
+                    </div>
+                </div>
+
+                <div data-category="core" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-brands fa-css3-alt"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-ash-400 font-medium">Core & Web</div>
+                        <div class="font-display font-bold text-ash-50 text-base">CSS</div>
+                    </div>
+                </div>
+
+                <!-- Developer Tools -->
+                <div data-category="tools" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-brands fa-git-alt"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-ash-400 font-medium">Developer Tools</div>
+                        <div class="font-display font-bold text-ash-50 text-base">Git</div>
+                    </div>
+                </div>
+
+                <div data-category="tools" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-ash-400 font-medium">Developer Tools</div>
+                        <div class="font-display font-bold text-ash-50 text-base">GitHub</div>
+                    </div>
+                </div>
+
+                <div data-category="tools" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-ash-400 font-medium">Developer Tools</div>
+                        <div class="font-display font-bold text-ash-50 text-base">Postman</div>
+                    </div>
+                </div>
+
+                <!-- Sports / Extracurricular -->
+                <div data-category="sports" class="skill-card ash-glass rounded-xl p-5 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1">
+                    <div class="w-11 h-11 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 text-lg shrink-0">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-sky-400 font-medium">Sports & Extracurricular</div>
+                        <div class="font-display font-bold text-ash-50 text-base">Football</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="ash-glass rounded-3xl p-8 sm:p-12 border border-sky-400/20 relative overflow-hidden">
+                <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-sky-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-2xl space-y-5 relative z-10">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-400">
+                        <span class="h-px w-6 bg-sky-400"></span>
+                        <span>Connect & Collaborate</span>
+                    </div>
+
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ash-50">
+                        Let’s Build Something Intelligent Together
+                    </h2>
+
+                    <p class="text-ash-300 text-sm sm:text-base leading-relaxed">
+                        Open to AI/ML internships, research collaborations, hackathon teams, and software engineering opportunities. Feel free to reach out directly via email.
+                    </p>
+
+                    <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <!-- Direct Mailto Action -->
+                        <a href="mailto:rrokesh01@gmail.com" class="px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-ash-950 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5 shadow-lg shadow-sky-500/20">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send Email</span>
+                        </a>
+
+                        <!-- Copy Email Box -->
+                        <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-ash-900/90 border border-ash-700/80">
+                            <span id="emailText" class="text-sm sm:text-base font-mono text-ash-200 select-all">rrokesh01@gmail.com</span>
+                            <button onclick="copyEmail()" id="copyBtn" class="px-3 py-1.5 rounded-lg bg-ash-800 hover:bg-sky-500/20 text-sky-400 border border-ash-700 hover:border-sky-400/40 text-xs font-semibold transition-all flex items-center gap-1.5 shrink-0">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copyBtnText">Copy</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="relative z-10 border-t border-ash-800/80 bg-ash-950/60 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-ash-400">
+            <div class="font-display font-bold text-ash-200">
+                ROKESH<span class="text-sky-400">.S</span> <span class="font-normal text-ash-500 ml-2">&bull; B.Tech AIML, DSU Trichy</span>
+            </div>
+            <div>
+                Designed in Ash Grey &amp; Sky Blue &copy; <span id="currentYear"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Subtle Custom Toast Notification (No alert() used) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ash-800 border border-sky-400/40 text-ash-50 shadow-xl shadow-ash-950/70 text-sm">
+            <span class="w-6 h-6 rounded-full bg-sky-400/20 text-sky-400 flex items-center justify-center text-xs">
+                <i class="fa-solid fa-check"></i>
+            </span>
+            <span>Copied <strong class="text-sky-300">rrokesh01@gmail.com</strong> to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        // Set dynamic footer year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Copy-to-Clipboard Function using reliable execCommand fallback + custom toast
+        function copyEmail() {
+            const email = 'rrokesh01@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showCopyFeedback();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimeout;
+        function showCopyFeedback() {
+            const toast = document.getElementById('toastNotification');
+            const copyBtnText = document.getElementById('copyBtnText');
+
+            if (copyBtnText) copyBtnText.textContent = 'Copied!';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                if (copyBtnText) copyBtnText.textContent = 'Copy';
+            }, 2800);
+        }
+
+        // Interactive Skill Category Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const skillCards = document.querySelectorAll('.skill-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update button styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-sky-400', 'text-ash-950', 'font-semibold');
+                    b.classList.add('bg-ash-800/80', 'text-ash-300', 'font-medium');
+                });
+                btn.classList.remove('bg-ash-800/80', 'text-ash-300', 'font-medium');
+                btn.classList.add('bg-sky-400', 'text-ash-950', 'font-semibold');
+
+                const filter = btn.getAttribute('data-filter');
+                skillCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Subtle Interactive Neural-Network Particle Mesh Canvas (Sky Blue & Ash Tones)
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class NodeParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.45;
+                this.vy = (Math.random() - 0.5) * 0.45;
+                this.radius = Math.random() * 1.8 + 1.1;
+                // Mix of Sky Blue (#38BDF8) and Soft Ash (#94A3B8) nodes
+                this.isSky = Math.random() > 0.42;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                // Gentle mouse repulsion/interaction
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = mouse.x - this.x;
+                    const dy = mouse.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        const force = (mouse.radius - dist) / mouse.radius;
+                        this.x -= (dx / dist) * force * 0.8;
+                        this.y -= (dy / dist) * force * 0.8;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.isSky ? 'rgba(56, 189, 248, 0.55)' : 'rgba(148, 163, 184, 0.35)';
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const density = Math.min(Math.floor((canvas.width * canvas.height) / 18000), 68);
+            for (let i = 0; i < density; i++) {
+                particles.push(new NodeParticle());
+            }
+        }
+
+        function animateNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+
+                // Connect nearby nodes
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const maxDist = 135;
+
+                    if (dist < maxDist) {
+                        const opacity = (1 - dist / maxDist) * 0.22;
+                        ctx.beginPath();
+                        ctx.strokeStyle = (particles[i].isSky || particles[j].isSky)
+                            ? `rgba(56, 189, 248, ${opacity})`
+                            : `rgba(148, 163, 184, ${opacity * 0.8})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+
+                // Connect nodes gently to mouse pointer
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = particles[i].x - mouse.x;
+                    const dy = particles[i].y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        const opacity = (1 - dist / mouse.radius) * 0.35;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${opacity})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateNetwork);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animateNetwork();
+        };
+    </script>
+</body>
+</html>
